@@ -1,0 +1,15 @@
+[project]
+name = "python-cex"
+version = "0.1.0"
+description = "CEX assignment"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "bcrypt>=5.0.0",
+    "fastapi>=0.136.1",
+    "greenlet>=3.2.4",
+    "psycopg[binary]>=3.3.4",
+    "pyjwt>=2.12.1",
+    "python-dotenv>=1.2.1",
+    "sqlalchemy>=2.0.49",
+]
