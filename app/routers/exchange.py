@@ -26,7 +26,7 @@ class OrderRequest(BaseModel):
 @router.post("/order")
 def create_order_route(
     payload: OrderRequest,
-    user_id: str = "123"
+    user_id: str = Depends(require_auth)
 ):
     order= Order(
         user_id=user_id,
@@ -49,7 +49,7 @@ async def get_depth(
 
 
 @router.get("/balance")
-async def get_balance(user_id: str = "123"):
+async def get_balance(user_id: str = Depends(require_auth)):
     engine_response = get_current_user_balance(user_id)
     return engine_response
 
@@ -68,3 +68,4 @@ async def cancel_order(
     user_id: str = Depends(require_auth),
 ):
     engine_response = delete_order(order_id, user_id)
+    return engine_response
